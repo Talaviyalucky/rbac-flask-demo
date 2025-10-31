@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - RBAC</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">RBAC Dashboard</a>
+    <div class="d-flex">
+      <span class="navbar-text text-white me-3">{{ session.username }} ({{ role }})</span>
+      <a class="btn btn-outline-light" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+    <h3>Files in Supabase Bucket</h3>
+    
+    {% if 'upload' in permissions[role] %}
+    <form method="POST" enctype="multipart/form-data" class="mb-3">
+        <input type="file" name="file" class="form-control mb-2">
+        <button class="btn btn-success">Upload File</button>
+    </form>
+    {% endif %}
+    
+    <ul class="list-group">
+        {% for f in files %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ f.name }}
+            {% if 'delete' in permissions[role] %}
+            <button class="btn btn-sm btn-danger">Delete</button>
+            {% endif %}
+        </li>
+        {% else %}
+        <li class="list-group-item">No files found.</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

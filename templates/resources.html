@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-2xl font-bold">Cloud Resources</h2>
+    {% if role in ['Admin', 'Developer'] %}
+      <a href="{{ url_for('create_resource') }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-md">+ Create Resource</a>
+    {% endif %}
+  </div>
+
+  {% if resources %}
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="bg-gray-200 text-left">
+          <th class="p-3">ID</th> 
+          <th class="p-3">Name</th>
+          <th class="p-3">Owner</th>
+          <th class="p-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in resources %}
+          <tr class="border-b hover:bg-gray-50">
+            <td class="p-3">{{ r.id }}</td>
+            <td class="p-3">{{ r.name }}</td>
+            <td class="p-3">{{ r.owner }}</td>
+            <td class="p-3 text-right">
+              {% if role == 'Admin' %}
+                <form method="POST" action="{{ url_for('delete_resource', id=r.id) }}" onsubmit="return confirm('Delete resource {{r.name}}?');">
+                  <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-md">Delete</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-gray-600">No resources found. Create one!</p>
+  {% endif %}
+{% endblock %}

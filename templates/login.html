@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2 class="text-2xl font-bold mb-4">Select User</h2>
+  <form method="POST" class="space-y-4">
+    <select name="username" class="border rounded-md px-4 py-2 w-full">
+      {% for user, role in users.items() %}
+        <option value="{{ user }}">{{ user }} — {{ role }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-md w-full">Login</button>
+  </form>
+{% endblock %}

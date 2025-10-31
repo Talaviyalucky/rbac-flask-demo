@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cloud RBAC Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/flowbite@1.6.5/dist/flowbite.js"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white shadow-md px-6 py-3 flex justify-between items-center">
+    <a href="{{ url_for('index') }}" class="text-xl font-bold tracking-wide">☁ Cloud RBAC Portal</a>
+    <div class="space-x-4">
+      <a href="{{ url_for('list_resources') }}" class="hover:underline">Resources</a>
+      {% if username %}
+        <span class="bg-blue-800 px-3 py-1 rounded-lg text-sm">{{ username }} ({{ role }})</span>
+        <a href="{{ url_for('logout') }}" class="hover:underline">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="hover:underline">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- Flash messages -->
+  <div class="max-w-3xl mx-auto mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="p-3 mb-3 rounded-md {% if cat == 'success' %}bg-green-100 text-green-800{% elif cat == 'danger' %}bg-red-100 text-red-800{% elif cat == 'warning' %}bg-yellow-100 text-yellow-800{% else %}bg-blue-100 text-blue-800{% endif %}">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main content -->
+  <main class="max-w-5xl mx-auto bg-white mt-4 p-6 rounded-lg shadow-md">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="text-center mt-6 text-gray-500 text-sm py-4">
+    &copy; 2025 Cloud RBAC Demo | Tailwind + Flask
+  </footer>
+</body>
+</html>
